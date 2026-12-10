@@ -7,7 +7,6 @@ on:
     workflows: [CI] # El "name" de ci.yml
     types: [completed]
     branches: [main]
-  workflow_dispatch: # Permite lanzarlo a mano desde la pestaña Actions
 
 # Por defecto, los jobs solo pueden leer el repositorio
 permissions:
