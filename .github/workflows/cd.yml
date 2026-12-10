@@ -1,0 +1,68 @@
+# CD (despliegue continuo): publica la documentación y el paquete.
+# Se lanza cuando termina el workflow CI en main, y solo despliega si CI ha pasado.
+name: CD
+
+on:
+  workflow_run:
+    workflows: [CI] # El "name" de ci.yml
+    types: [completed]
+    branches: [main]
+  workflow_dispatch: # Permite lanzarlo a mano desde la pestaña Actions
+
+# Por defecto, los jobs solo pueden leer el repositorio
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    name: Documentación en GitHub Pages
+    # Solo si CI ha pasado y venía de un push (no de un pull request)
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write # Permiso para publicar en GitHub Pages
+      id-token: write # Lo necesita deploy-pages para identificarse
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }} # El mismo commit que comprobó CI
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+      - run: mvn --batch-mode javadoc:javadoc # Genera la web en target/reports/apidocs
+      # Un nombre distinto en cada intento, para que "Re-run" no choque
+      # con el artefacto que subió el intento anterior
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: target/reports/apidocs
+          name: github-pages-${{ github.run_attempt }}
+      - id: deployment
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
+  package:
+    name: Paquete en GitHub Packages
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write # Permiso para publicar en GitHub Packages
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+      # Además de instalar Java, prepara Maven para iniciar sesión
+      # en GitHub Packages con el usuario y el token de GitHub
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+      - run: mvn --batch-mode deploy # Compila, crea el .jar y lo publica
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
