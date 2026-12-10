@@ -28,7 +28,7 @@ public final class CsvReader {
         List<Player> players = new ArrayList<>();
 
         // Empezamos en 1 para saltarnos la cabecera (name,team,points)
-        for(int i = 1; i < lines.size(); i++) {
+        for (int i = 1; i < lines.size(); i++) {
             String[] columns = lines.get(i).split(",");
             // Los decimales se escriben con punto: 12.5
             double points = Double.parseDouble(columns[2]);

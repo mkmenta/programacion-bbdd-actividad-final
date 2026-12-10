@@ -6,7 +6,17 @@
 
     <groupId>leaderboard</groupId>
     <artifactId>leaderboard</artifactId>
+    <!-- SNAPSHOT = versión en desarrollo. GitHub Packages deja volver a publicarla en cada push -->
     <version>1.0.0-SNAPSHOT</version>
+
+    <!-- Dónde publica "mvn deploy" el paquete: en GitHub Packages del propio repositorio.
+         GITHUB_REPOSITORY (usuario/repositorio) solo existe dentro de GitHub Actions. -->
+    <distributionManagement>
+        <repository>
+            <id>github</id>
+            <url>https://maven.pkg.github.com/${env.GITHUB_REPOSITORY}</url>
+        </repository>
+    </distributionManagement>
 
     <properties>
         <maven.compiler.release>25</maven.compiler.release>

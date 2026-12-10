@@ -7,6 +7,10 @@ Programa en Java que lee los puntos de cada jugador y genera una página web con
 
 ¡Es la clasificación que usaremos en esta misma actividad!
 
+Para ver la Solución y el código sin resolver:
+- Código del reto sin resolver [aquí](https://github.com/mkmenta/programacion-bbdd-actividad-final/tree/sin-resolver).
+- Solución: pull request `main` -> rama `sin-resolver` [aquí](https://github.com/mkmenta/programacion-bbdd-actividad-final/pull/2/changes).
+
 ## Qué necesitas
 
 - Java 25 (JDK)

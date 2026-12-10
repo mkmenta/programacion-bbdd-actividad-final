@@ -1,7 +1,6 @@
 package leaderboard;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -26,7 +25,7 @@ public final class Leaderboard {
         List<Player> ranking = new ArrayList<>(players);
         // Compara los jugadores de dos en dos.
         // b va antes que a para ordenar de mayor a menor.
-        ranking.sort((a, b) -> Double.compare(a.points(), b.points()));
+        ranking.sort((a, b) -> Double.compare(b.points(), a.points()));
         return ranking;
     }
 
@@ -42,8 +41,8 @@ public final class Leaderboard {
         Map<String, Double> pointsByTeam = new LinkedHashMap<>();
         for (Player player : players) {
             // Si el equipo todavía no está en el mapa, empieza con 0 puntos
-            double currentPoints = pointsByTeam.getOrDefault(player.team(), 0.0);
-            pointsByTeam.put(player.team(), currentPoints + player.points());
+            double current = pointsByTeam.getOrDefault(player.team(), 0.0);
+            pointsByTeam.put(player.team(), current + player.points());
         }
 
         List<Team> ranking = new ArrayList<>();

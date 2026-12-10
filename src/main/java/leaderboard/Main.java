@@ -20,7 +20,7 @@ public final class Main {
      * @param args no se usan
      * @throws IOException si no se puede leer el CSV o escribir la web
      */
-    public static void main(String[] args) throws IOException {
+    public static void main(final String[] args) throws IOException {
         // 1. Leer los datos
         Path csv = Path.of("data/players.csv");
         List<Player> players = CsvReader.readPlayers(csv);
